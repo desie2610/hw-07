@@ -20,10 +20,32 @@ Error generating stack: `+e.message+`
   text-align: center;
   margin-bottom: 20px;
   color: #333;
-`,Jn=Un.ul`
+`,Jn=Un.div`
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+`,Yn=Un.input`
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+`,Xn=Un.button`
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+
+  &:hover {
+    background-color: #388e3c;
+  }
+`,Zn=Un.ul`
   list-style: none;
   padding: 0;
-`,Yn=Un.li`
+`,Qn=Un.li`
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -31,7 +53,7 @@ Error generating stack: `+e.message+`
   padding: 12px;
   margin-bottom: 10px;
   border-radius: 8px;
-`,Xn=Un.button`
+`,$n=Un.button`
   background-color: crimson;
   color: white;
   border: none;
@@ -43,4 +65,4 @@ Error generating stack: `+e.message+`
   &:hover {
     background-color: darkred;
   }
-`,Zn=class e extends Ge.Component{static tasks=[{id:1,text:`Вивчити React`},{id:2,text:`Зробити домашнє завдання`},{id:3,text:`Пограти в Ігри`}];deleteTask=t=>{e.tasks=e.tasks.filter(e=>e.id!==t),this.forceUpdate()};render(){return(0,Gn.jsxs)(Kn,{children:[(0,Gn.jsx)(qn,{children:`Список завдань`}),(0,Gn.jsx)(Jn,{children:e.tasks.map(e=>(0,Gn.jsxs)(Yn,{children:[(0,Gn.jsx)(`span`,{children:e.text}),(0,Gn.jsx)(Xn,{onClick:()=>this.deleteTask(e.id),children:`Видалити`})]},e.id))})]})}};function Qn(){return(0,Gn.jsx)(`div`,{children:(0,Gn.jsx)(Zn,{})})}(0,We.createRoot)(document.getElementById(`root`)).render((0,Gn.jsx)(Ge.StrictMode,{children:(0,Gn.jsx)(Qn,{})}));
+`,er=class extends Ge.Component{state={tasks:[{id:1,text:`Вивчити React`},{id:2,text:`Зробити домашнє завдання`},{id:3,text:`Пограти в ігри`}],inputValue:``};handleChange=e=>{this.setState({inputValue:e.target.value})};addTask=()=>{let{inputValue:e,tasks:t}=this.state;if(e.trim()===``)return;let n={id:Date.now(),text:e};this.setState({tasks:[...t,n],inputValue:``})};deleteTask=e=>{this.setState({tasks:this.state.tasks.filter(t=>t.id!==e)})};render(){return(0,Gn.jsxs)(Kn,{children:[(0,Gn.jsx)(qn,{children:`Список завдань`}),(0,Gn.jsxs)(Jn,{children:[(0,Gn.jsx)(Yn,{type:`text`,placeholder:`Введіть завдання...`,value:this.state.inputValue,onChange:this.handleChange}),(0,Gn.jsx)(Xn,{onClick:this.addTask,children:`Додати`})]}),(0,Gn.jsx)(Zn,{children:this.state.tasks.map(e=>(0,Gn.jsxs)(Qn,{children:[(0,Gn.jsx)(`span`,{children:e.text}),(0,Gn.jsx)($n,{onClick:()=>this.deleteTask(e.id),children:`Видалити`})]},e.id))})]})}};function tr(){return(0,Gn.jsx)(`div`,{children:(0,Gn.jsx)(er,{})})}(0,We.createRoot)(document.getElementById(`root`)).render((0,Gn.jsx)(Ge.StrictMode,{children:(0,Gn.jsx)(tr,{})}));
